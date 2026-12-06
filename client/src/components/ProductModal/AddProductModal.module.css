@@ -135,6 +135,11 @@
   font-size: 14px;
   line-height: 129%;
   color: var(--background-3);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.mainButton:hover {
+  background-color: var(--accent-hover);
 }
 
 .cancelButton {
@@ -143,12 +148,18 @@
   padding: 13px 43px;
   width: 133px;
   height: 44px;
-  background: var(--background-3);
+  background: var(--border-color);
   cursor: pointer;
-
   font-family: var(--font-family);
   font-weight: 500;
   font-size: 14px;
   line-height: 129%;
   color: var(--text-2);
+  border: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+.cancelButton:hover {
+  border: 1px solid var(--accent);
+  background-color: var(--background-3);
+  color: var(--accent);
 }

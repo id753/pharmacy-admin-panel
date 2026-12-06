@@ -3,7 +3,7 @@ import css from './SuppliersPage.module.css';
 import FilterForm from '../../components/FilterForm/FilterForm';
 import AllSuppliers from '../../components/AllSuppliers/AllSuppliers';
 import AddNewSupplier from '../../components/AddNewSupplier/AddNewSupplier';
-import ProductModal from '../../components/ProductModal/ProductModal';
+import ProductModal from '../../components/ProductModal/AddProductModal';
 
 const SuppliersPage = () => {
   const [filterQuery, setFilterQuery] = useState('');

@@ -1,20 +1,31 @@
+import type { Product } from '../../types/product';
 import css from './ProductRow.module.css';
 
-interface ProductRowProps {
+export interface ProductRowProps {
+  id: number;
   name: string;
   category: string;
   stock: number;
   suppliers: string;
   price: string;
+  onEdit: (product: Product) => void;
+  onDelete: (id: number) => void;
 }
 
 const ProductRow = ({
+  id,
   name,
   category,
   stock,
   suppliers,
   price,
+  onEdit,
+  onDelete,
 }: ProductRowProps) => {
+  const handleEditClick = () => {
+    onEdit({ id, name, category, stock, suppliers, price });
+  };
+
   return (
     <tr className={css.row}>
       <td>{name}</td>
@@ -24,12 +35,20 @@ const ProductRow = ({
       <td>{price}</td>
       <td>
         <div className={css.buttonContainer}>
-          <button type="button" className={css.editButton}>
+          <button
+            onClick={handleEditClick}
+            type="button"
+            className={css.editButton}
+          >
             <svg className={css.editIcon} width="16" height="16">
               <use href="/symbol-defs.svg#icon-edit" />
             </svg>
           </button>
-          <button type="button" className={css.deleteButton}>
+          <button
+            onClick={() => onDelete(id)}
+            type="button"
+            className={css.deleteButton}
+          >
             <svg className={css.deleteIcon} width="16" height="16">
               <use href="/symbol-defs.svg#icon-delete" />
             </svg>
