@@ -1,27 +1,20 @@
+import type { Supplier, SupplierStatus } from '../../types/supplier';
 import css from './SupplierRow.module.css';
 
-type SupplierStatus = 'Active' | 'Deactive';
-
 export interface SupplierRowProps {
-  id?: number;
-  name: string;
-  address: string;
-  amount: string;
-  company: string;
-  deliveryDate: string;
-  status: SupplierStatus;
+  supplier: Supplier;
+  onEdit: (supplier: Supplier) => void;
 }
 
-const SupplierRow = ({
-  name,
-  address,
-  amount,
-  company,
-  deliveryDate,
-  status,
-}: SupplierRowProps) => {
+const SupplierRow = ({ supplier, onEdit }: SupplierRowProps) => {
+  const { name, address, amount, company, deliveryDate, status } = supplier;
+
+  const handleEditClick = () => {
+    onEdit(supplier);
+  };
+
   const getStatusClass = (status: SupplierStatus) => {
-    switch (status.toLowerCase()) {
+    switch (status?.toLowerCase()) {
       case 'active':
         return css.statusActive;
       case 'deactive':
@@ -46,7 +39,11 @@ const SupplierRow = ({
       </td>
 
       <td>
-        <button type="button" className={css.editButton}>
+        <button
+          onClick={handleEditClick}
+          type="button"
+          className={css.editButton}
+        >
           <svg className={css.editIcon} width="11.5" height="11.5">
             <use href="/symbol-defs.svg#icon-edit" />
           </svg>

@@ -1,51 +1,15 @@
-import SupplierRow, { type SupplierRowProps } from '../SupplierRow/SupplierRow';
+import type { Supplier } from '../../types/supplier';
+import SupplierRow from '../SupplierRow/SupplierRow';
 import css from './AllSuppliers.module.css';
 
 interface AllSuppliersProps {
+  supplier: Supplier[];
   filterQuery: string;
+  onEdit: (product: Supplier) => void;
 }
 
-const suppliersData: SupplierRowProps[] = [
-  {
-    id: 1,
-    name: 'Mirko Fisuk',
-    address: 'Medicine',
-    amount: '11',
-    company: 'Beximco',
-    deliveryDate: 'August 1, 2023',
-    status: 'Active',
-  },
-  {
-    id: 2,
-    name: 'Mirko Fisuk',
-    address: 'Medicine',
-    amount: '8527.58',
-    company: 'Beximco',
-    deliveryDate: 'August 1, 2023',
-    status: 'Deactive',
-  },
-  {
-    id: 3,
-    name: 'Mirko Fisuk',
-    address: 'Medicine',
-    amount: '11',
-    company: 'Beximco',
-    deliveryDate: 'August 11, 2023',
-    status: 'Active',
-  },
-  {
-    id: 4,
-    name: 'Mirko Fisuk',
-    address: 'Medicine',
-    amount: '8527.58',
-    company: 'Beximco',
-    deliveryDate: 'August 1, 2003',
-    status: 'Deactive',
-  },
-];
-
-const AllSuppliers = ({ filterQuery }: AllSuppliersProps) => {
-  const filteredSuppliers = suppliersData.filter((item) =>
+const AllSuppliers = ({ supplier, onEdit, filterQuery }: AllSuppliersProps) => {
+  const filteredSuppliers = supplier.filter((item) =>
     item.name.toLowerCase().includes(filterQuery.toLowerCase())
   );
 
@@ -67,7 +31,7 @@ const AllSuppliers = ({ filterQuery }: AllSuppliersProps) => {
 
         <tbody>
           {filteredSuppliers.map((item) => (
-            <SupplierRow key={item.id} {...item} />
+            <SupplierRow onEdit={onEdit} key={item.id} supplier={item} />
           ))}
         </tbody>
       </table>

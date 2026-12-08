@@ -1,0 +1,176 @@
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(29, 30, 33, 0.3);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContainer {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  max-width: 536px;
+  margin: 0 auto;
+  padding: 40px;
+  background-color: var(--background-3);
+  border-radius: 20px;
+  box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 117%;
+  color: var(--main-black);
+  margin-bottom: 40px;
+}
+
+.closeButton {
+  position: absolute;
+  top: 19px;
+  right: 19px;
+  padding: 5.5px;
+
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.CloseIcon {
+  fill: var(--main-black);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.fieldWrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 8px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.input {
+  border: 1px solid var(--border-color);
+  border-radius: 60px;
+  width: 100%;
+  height: 44px;
+  background: var(--background-3);
+  padding: 13px 18px;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 150%;
+  color: var(--main-black);
+}
+
+.input::placeholder {
+  color: var(--text-2);
+}
+
+.input:focus {
+  color: var(--main-black);
+  border: 1px solid var(--accent);
+  outline: none;
+}
+
+.select {
+  border: 1px solid var(--background-3);
+  border-radius: 60px;
+  width: 100%;
+  height: 44px;
+  background: var(--background-3);
+  padding: 13px 18px;
+
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 150%;
+  color: var(--text-2);
+}
+
+.errorText {
+  position: absolute;
+  bottom: -14px;
+  left: 18px;
+  font-size: 10px;
+  color: var(--accent-2);
+}
+
+.buttonsWrapper {
+  display: flex;
+  gap: 8px;
+}
+
+.mainButton {
+  border: none;
+  border-radius: 60px;
+  padding: 13px 52px;
+  width: 133px;
+  height: 44px;
+  background: var(--accent);
+  cursor: pointer;
+
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 129%;
+  color: var(--background-3);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.mainButton:hover {
+  background-color: var(--accent-hover);
+}
+
+.cancelButton {
+  border: none;
+  border-radius: 60px;
+  padding: 13px 43px;
+  width: 133px;
+  height: 44px;
+  background: var(--border-color);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 129%;
+  color: var(--text-2);
+  border: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+.cancelButton:hover {
+  border: 1px solid var(--accent);
+  background-color: var(--background-3);
+  color: var(--accent);
+}
+
+.input::-webkit-calendar-picker-indicator {
+  color: var(--accent);
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.input::-webkit-calendar-picker-indicator:hover {
+  color: var(--accent);
+  opacity: 1;
+}
